@@ -16,6 +16,39 @@ function limparErro(input) {
     }
 }
 
+// confere se o nome nao esta em branco
+function validarNome(input) {
+    if (input.value.trim() === "") {
+        mostrarErro(input, "Informe seu nome completo");
+        return false;
+    }
+
+    limparErro(input);
+    return true;
+}
+
+// confere se alguma opcao de sexo foi escolhida
+function validarSexo(input) {
+    if (input.value === "") {
+        mostrarErro(input, "Selecione uma opção");
+        return false;
+    }
+
+    limparErro(input);
+    return true;
+}
+
+// confere se a caixinha dos termos foi marcada
+function validarTermos(input) {
+    if (!input.checked) {
+        mostrarErro(input, "Você precisa concordar com os termos");
+        return false;
+    }
+
+    limparErro(input);
+    return true;
+}
+
 // confere se o email tem @ e um ponto depois (tipo nome@email.com)
 function validarEmail(input) {
     const valor = input.value.trim();
@@ -51,6 +84,7 @@ function validarTelefone(input) {
     limparErro(input);
     return true;
 }
+
 // confere se o CPF tem 11 numeros e faz a conta dos dois ultimos digitos
 function validarCPF(input) {
     // tira pontos e tracos para ficar so com os numeros
@@ -131,37 +165,50 @@ function validarDataNascimento(input) {
     limparErro(input);
     return true;
 }
-// pega o formulario e os 4 campos que precisam ser validados
+
+// pega o formulario e todos os campos que precisam ser validados
 const form = document.getElementById("formulario");
+const campoNome = document.getElementById("nome");
 const campoNascimento = document.getElementById("nascimento");
 const campoCpf = document.getElementById("cpf");
+const campoSexo = document.getElementById("sexo");
 const campoEmail = document.getElementById("email");
 const campoTelefone = document.getElementById("telefone");
+const campoTermos = document.getElementById("termos");
 
-// valida na hora que a pessoa termina de digitar e sai do campo (blur)
+// valida na hora que a pessoa sai do campo (blur) ou altera (change)
+campoNome.addEventListener("blur", () => validarNome(campoNome));
 campoNascimento.addEventListener("blur", () => validarDataNascimento(campoNascimento));
 campoCpf.addEventListener("blur", () => validarCPF(campoCpf));
+campoSexo.addEventListener("change", () => validarSexo(campoSexo));
 campoEmail.addEventListener("blur", () => validarEmail(campoEmail));
 campoTelefone.addEventListener("blur", () => validarTelefone(campoTelefone));
+campoTermos.addEventListener("change", () => validarTermos(campoTermos));
 
 // valida tudo de uma vez quando clicar no botao "Fazer inscricao"
 form.addEventListener("submit", (evento) => {
     evento.preventDefault(); // segura o envio da pagina para conferir os campos primeiro
 
+    const nomeOk = validarNome(campoNome);
     const nascimentoOk = validarDataNascimento(campoNascimento);
     const cpfOk = validarCPF(campoCpf);
+    const sexoOk = validarSexo(campoSexo);
     const emailOk = validarEmail(campoEmail);
     const telefoneOk = validarTelefone(campoTelefone);
+    const termosOk = validarTermos(campoTermos);
 
-    if (nascimentoOk && cpfOk && emailOk && telefoneOk) {
+    if (nomeOk && nascimentoOk && cpfOk && sexoOk && emailOk && telefoneOk && termosOk) {
         alert("Inscrição validada com sucesso!");
     }
 });
 
 // limpa as mensagens de erro vermelhas quando clicar em "Cancelar"
 form.addEventListener("reset", () => {
+    limparErro(campoNome);
     limparErro(campoNascimento);
     limparErro(campoCpf);
+    limparErro(campoSexo);
     limparErro(campoEmail);
     limparErro(campoTelefone);
+    limparErro(campoTermos);
 });

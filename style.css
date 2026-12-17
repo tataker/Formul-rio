@@ -21,7 +21,7 @@ body {
     background: white;
     width: 450px;
     padding: 40px;
-    border-radius: 10px 0 0 0;
+    border-radius: 10px 0 0 10px;
 }
 
 h1 {
@@ -168,6 +168,7 @@ form label:has(#termos) {
     text-align: center;
     margin: 0;
 }
+
 @media (max-width: 700px) {
     .container {
         flex-direction: column;
@@ -177,6 +178,19 @@ form label:has(#termos) {
     .formulario,
     .painel-visual {
         width: 100%;
+    }
+
+    .formulario {
+        border-radius: 10px 10px 0 0;
+    }
+
+    .painel-visual {
+        border-radius: 0 0 10px 10px;
+    }
+
+    .livro {
+        width: 100%;
+        max-width: 330px;
     }
 }
 
