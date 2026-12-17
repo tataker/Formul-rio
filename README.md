@@ -27,7 +27,7 @@ Utilizamos os matériais de apoio, e buscamos vídeos e pesquisas na internet pa
 
 Projeto publicado:
 
-https://github.com/tataker/Formul-rio.git
+https://tataker.github.io/Formul-rio/
 
 ## Desenvolvimento
 
